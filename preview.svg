@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="-530 0 1080 450" role="img" aria-label="Схема MX Master 3 с опорой под большой палец и двумя колёсиками">
+<rect x="-530" width="1080" height="450" fill="#d7c1a7"/><g fill="#192522" font-family="Arial,sans-serif"><text x="-470" y="110" font-size="26">Logitech</text><text x="-475" y="220" font-weight="bold" font-size="84">MX Master 3</text><text x="-470" y="310" font-size="24">Interactive product demo</text></g><defs>
+<linearGradient id="shell" x2=".9" y2=".4"><stop stop-color="#26292a"/><stop offset=".43" stop-color="#575b5d"/><stop offset=".83" stop-color="#353839"/><stop offset="1" stop-color="#17191b"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#777"/><stop offset=".4" stop-color="#eee"/><stop offset="1" stop-color="#696969"/></linearGradient>
+<pattern id="rib" width="30" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H30" stroke="#111" stroke-width="1.6"/></pattern>
+<filter id="shadow" x="-60%" y="-60%" width="240%" height="240%"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<g transform="rotate(28 260 225)">
+<path id="base" d="M179 90Q196 44 286 46Q389 47 393 158L391 288Q388 402 288 407Q195 410 118 336Q96 315 118 257Z" fill="#151717"/>
+<use href="#base" transform="translate(9 14)" filter="url(#shadow)" opacity=".55"/>
+<use href="#base" transform="translate(0 -7)" fill="url(#shell)" stroke="#666"/>
+<path d="M182 92Q205 30 304 40Q391 46 391 167L388 241Q285 158 227 252Q200 307 243 388Q150 342 179 204Z" fill="url(#shell)" stroke="#111" stroke-width="2"/>
+<path d="M287 40L291 209M181 99L224 224" stroke="#171819" stroke-width="4"/>
+<rect x="270" y="74" width="38" height="85" rx="18" fill="#121414"/>
+<defs><g id="wheel" transform="translate(0 0)"><rect width="26" height="60" rx="11" fill="url(#metal)"/><rect width="26" height="60" rx="11" fill="url(#rib)"/></g></defs>
+<use href="#wheel" x="276" y="84"/>
+<use href="#wheel" transform="translate(198 153) rotate(75) scale(.72)"/>
+<rect x="279" y="170" width="22" height="28" rx="10" fill="#232525"/>
+<path d="M151 217l18 -8m6 -2 17 -8" stroke="#101212" stroke-width="10" stroke-linecap="round"/>
+<circle cx="154" cy="256" r="4" fill="#c0f67b"/>
+<text x="274" y="333" fill="#bbb" font-size="24" font-weight="bold">logi</text>
+</g></svg>
