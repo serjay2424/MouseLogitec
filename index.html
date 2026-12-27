@@ -2,6 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Интерактивный обзор Logitech MX Master 3. Выберите поверхность, попробуйте перенос папки между экранами и настройку бокового колеса.">
 <title>Logitech MX Master 3 — интерактивный обзор</title>
 <style>
 *{box-sizing:border-box}
@@ -34,6 +35,9 @@ svg{display:block;width:100%}
 #flow{background:#dce8e1}
 #screens{display:flex;gap:10px}
 #screens button{flex:1;border:6px solid #192522;border-radius:14px;padding:24px 4px;font-weight:bold}
+#screens span[draggable=true]{cursor:grab}
+#screens button.target{outline:3px dashed #192522;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}button,.cta{transition:background-color .18s}}
 #screens span{display:block;height:42px;font-size:26px}
 #action{min-height:3em}
 footer{border-top:1px solid #19252230}
@@ -80,7 +84,7 @@ nav{gap:7px 16px;font-size:14px}
 </div></section>
 <section class="dark" id="battery"><div><small>01 / Без проводов</small><strong>До 70 дней</strong>на одном заряде</div>
 <div><h2>За любым столом</h2><p>Подключите мышь по Bluetooth или через USB-приёмник. Датчик Darkfield с чувствительностью до 4 000 точек на дюйм работает даже на стекле толщиной от 4 мм.</p><p>Время работы зависит от условий использования. Для зарядки нужен кабель USB-C.</p></div></section>
-<section id="flow"><div><small>02 / Logitech Flow</small><h2>С экрана<br>на экран</h2><p>Нажмите на соседний экран, чтобы перенести папку в демоверсии. Для работы Flow на реальных компьютерах понадобится ПО Logitech и общая сеть.</p></div>
+<section id="flow"><div><small>02 / Logitech Flow</small><h2>С экрана<br>на экран</h2><p>Перетащите папку на соседний экран или нажмите на него. Это демонстрация с виртуальной папкой. Для работы Flow на реальных компьютерах понадобится ПО Logitech и общая сеть.</p></div>
 <div><div id="screens"><button aria-pressed="true"><span>📁</span>macOS</button><button><span></span>Windows</button></div><p id="status" aria-live="polite">Папка на macOS</p></div></section>
 <section id="controls"><div><small>03 / Эргономика</small><h2>Под большим пальцем</h2><p>На выступе слева удобно держать большой палец. Прямо над ним — боковое колесо. Выберите приложение и посмотрите примеры назначения колеса.</p></div>
 <div><div class="choices"><button aria-pressed="true">Таблицы</button><button>Монтаж</button><button>Браузер</button></div>
@@ -97,13 +101,42 @@ function bindChoices(selector, select) {
   }
   buttons.forEach((button, i) => button.addEventListener('click', () => activate(i)));
   activate(0);
+  return activate;
 }
 bindChoices('#surface', index => {
   document.querySelector('#surface').dataset.mode = index;
 });
-bindChoices('#screens', (index, buttons) => {
-  buttons.forEach((button, i) => button.querySelector('span').textContent = i === index ? '📁' : '');
+const moveFolder = bindChoices('#screens', (index, buttons) => {
+  buttons.forEach((button, i) => {
+    const folder = button.querySelector('span');
+    folder.textContent = i === index ? '📁' : '';
+    folder.draggable = i === index;
+  });
   document.querySelector('#status').textContent = 'Папка на ' + ['macOS','Windows'][index];
+});
+let dragging = false;
+document.querySelectorAll('#screens button').forEach((screen, index) => {
+  screen.addEventListener('dragstart', event => {
+    dragging = true;
+    event.dataTransfer.setData('text/plain', '📁');
+    event.dataTransfer.effectAllowed = 'move';
+  });
+  screen.addEventListener('dragover', event => {
+    if (!dragging || screen.getAttribute('aria-pressed') === 'true') return;
+    event.preventDefault();
+    screen.classList.add('target');
+  });
+  screen.addEventListener('dragleave', () => screen.classList.remove('target'));
+  screen.addEventListener('drop', event => {
+    event.preventDefault();
+    if (dragging) moveFolder(index);
+    screen.classList.remove('target');
+    dragging = false;
+  });
+  screen.addEventListener('dragend', () => {
+    dragging = false;
+    document.querySelectorAll('#screens .target').forEach(el => el.classList.remove('target'));
+  });
 });
 bindChoices('#controls', index => {
   document.querySelector('#action').textContent = [
