@@ -18,3 +18,13 @@ The page remembers language preferences locally, respects reduced motion and sup
 
 1. [RecruitFlow](https://github.com/serjay2424/recruitflow) — recruiting CRM
 2. [MX Master 3](https://serjay2424.github.io/MouseLogitec/) — interactive product page
+
+## Share a localized demo
+
+[English](https://serjay2424.github.io/MouseLogitec/?lang=en) · [Українська](https://serjay2424.github.io/MouseLogitec/?lang=uk) · [Русский](https://serjay2424.github.io/MouseLogitec/?lang=ru)
+
+Append #gallery, #surface, #flow or #specs to open a section. Swipe horizontally in the gallery or use the view buttons.
+
+## Browser checks
+
+Install Python Playwright with `python -m pip install playwright`, then run `python -m playwright install chromium` and `python check_site.py`. Pass a site URL as the first argument to test a deployment. The checks cover four viewport widths, language selection, keyboard input, image decoding, gallery navigation, Flow and the specification panel.

@@ -50,13 +50,37 @@ bindChoices('#controls', i => showPanel('#action', i));
 bindChoices('#colors', i => {
   document.querySelector('#surface img').src = i ? 'grey.webp' : 'graphite.webp';
 });
-bindChoices('#views', i => {
-  document.querySelector('#stage img').src = ['graphite.webp','side.webp','hero.webp'][i];
-  document.querySelector('#pins').hidden = i !== 0;
-  showPanel('#caption', i ? i + 2 : [...document.querySelectorAll('#pins button')].findIndex(button => button.getAttribute('aria-pressed') === 'true'));
-  document.querySelector('#gallery p').style.visibility = i ? 'hidden' : 'visible';
+const stage = document.querySelector('#stage');
+const photos = ['graphite.webp', 'side.webp', 'hero.webp'];
+let view = 0;
+let marker = 0;
+bindChoices('#pins', index => {
+  marker = index;
+  showPanel('#caption', marker);
 });
-bindChoices('#pins', i => showPanel('#caption', i));
+const showView = bindChoices('#views', index => {
+  view = index;
+  stage.querySelector('img').src = photos[index];
+  document.querySelector('#pins').hidden = index !== 0;
+  showPanel('#caption', index === 0 ? marker : index + 2);
+});
+
+let start;
+stage.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+  start = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  stage.setPointerCapture(event.pointerId);
+});
+stage.addEventListener('pointercancel', () => { start = null; });
+stage.addEventListener('pointerup', event => {
+  if (!start || event.pointerId !== start.id) return;
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  start = null;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) {
+    showView((view - Math.sign(dx) + photos.length) % photos.length);
+  }
+});
 
 const language = document.querySelector('#lang');
 const labels = document.querySelectorAll('[data-uk]');
@@ -73,11 +97,17 @@ function translate() {
   });
   try { localStorage.setItem('mx-language',lang); } catch {}
 }
-try {
-  const saved = localStorage.getItem('mx-language');
-  if (['ru','uk','en'].includes(saved)) language.value = saved;
-} catch {}
-language.addEventListener('change',translate);
+const requested = new URL(location.href).searchParams.get('lang');
+let preferred;
+try { preferred = localStorage.getItem('mx-language'); } catch {}
+language.value = [requested, preferred, 'ru'].find(code => ['ru','uk','en'].includes(code));
+language.addEventListener('change', () => {
+  translate();
+  if (location.protocol === 'file:') return;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', language.value);
+  history.replaceState(null, '', url);
+});
 translate();
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
