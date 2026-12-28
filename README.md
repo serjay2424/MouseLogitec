@@ -4,7 +4,7 @@ An independent, responsive product page in Russian. The interactive examples sho
 
 ![MX Master 3 product illustration](preview.svg)
 
-## Try it
+## [Open the live demo](https://serjay2424.github.io/MouseLogitec/)
 
 [Download index.html](https://raw.githubusercontent.com/serjay2424/MouseLogitec/main/index.html) and open the saved file in a browser. No installation, server or internet connection is required.
 
@@ -14,7 +14,7 @@ An independent, responsive product page in Russian. The interactive examples sho
 
 ## Implementation
 
-Semantic HTML, responsive CSS, inline SVG and vanilla JavaScript. The page supports reduced motion and keyboard navigation. Tested in Chromium at 320, 390 and 1440 px.
+Semantic HTML, responsive CSS, inline SVG and vanilla JavaScript. The page supports reduced motion and keyboard navigation. Tested in Chromium at 320, 390, 805 and 1440 px.
 
 Originally started in 2021. This portfolio project is independent of Logitech.
 
