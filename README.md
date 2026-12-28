@@ -1,24 +1,20 @@
 # Logitech MX Master 3
 
-An independent, responsive product page in Russian. The interactive examples show how the mouse fits into a multi-computer workflow.
+[Open the interactive demo](https://serjay2424.github.io/MouseLogitec/) · [Explore the controls](https://serjay2424.github.io/MouseLogitec/#gallery) · [Try Flow](https://serjay2424.github.io/MouseLogitec/#flow)
 
-![MX Master 3 product illustration](preview.svg)
+![Graphite MX Master 3](hero.webp)
 
-## [Open the live demo](https://serjay2424.github.io/MouseLogitec/)
+An independent product page in English, Ukrainian and Russian. Explore the mouse from three angles, try two finishes on different surfaces and compare the standard MX Master 3 with the 3S. The product renders illustrate the design and are not official product photography.
 
-[Download index.html](https://raw.githubusercontent.com/serjay2424/MouseLogitec/main/index.html) and open the saved file in a browser. No installation, server or internet connection is required.
+The Flow demo uses a virtual folder. Drag it between screens, tap a destination or use Tab and Enter. No local files are accessed.
 
-- Switch between wood, glass and fabric to change the surface beneath the mouse.
-- Drag the virtual folder from macOS to Windows, or select the destination with a tap or keyboard. The simulation never accesses local files.
-- Choose a spreadsheet, video editor or browser to explore thumb wheel assignments.
+## Development
 
-## Implementation
+Plain HTML, CSS and JavaScript. Download the full repository and open index.html with the adjacent assets, or run `python -m http.server 8000` in the repository root. No build step or dependencies.
 
-Semantic HTML, responsive CSS, inline SVG and vanilla JavaScript. The page supports reduced motion and keyboard navigation. Tested in Chromium at 320, 390, 805 and 1440 px.
-
-Originally started in 2021. This portfolio project is independent of Logitech.
+The page remembers language preferences locally, respects reduced motion and supports keyboard navigation. GitHub Pages serves the root of main.
 
 ## Portfolio
 
-1. [RecruitFlow](https://github.com/serjay2424/recruitflow) — full-stack recruiting CRM
-2. **MX Master 3** — interactive product landing page
+1. [RecruitFlow](https://github.com/serjay2424/recruitflow) — recruiting CRM
+2. [MX Master 3](https://serjay2424.github.io/MouseLogitec/) — interactive product page
